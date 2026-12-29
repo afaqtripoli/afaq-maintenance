@@ -12,4 +12,6 @@ const downloads={async save({filename,data}){const f=new File([data],filename,{t
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
 self.claude={use:async n=>n=='db'?(await open,db):n=='downloads'?downloads:null};
 navigator.storage?.persist?.().catch(()=>{});
+/* When an update arrives, show it at once unless a form is open. */
+if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!document.querySelector('dialog[open]'))location.reload()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e))}
